@@ -2,7 +2,7 @@
  * Additional Recipe for GTCEU Modern
  */
 ServerEvents.recipes(event => {
-  const GT = event.recipes.gtceu;
+  const { assembler: Assembler, electrolyzer: Electrolyzer } = event.recipes.gtceu;
   // 工業用蒸気マシンケーシング
   event.shaped('2x gtceu:industrial_steam_casing', [
     'ABA',
@@ -14,10 +14,23 @@ ServerEvents.recipes(event => {
     C: 'gtceu:steam_machine_casing',
     D: '#forge:tools/wrenches'
   });
-  GT.assembler('addition_industrial_steam_casing')
+  Assembler('addition_industrial_steam_casing')
     .itemInputs('6x #forge:plates/brass', 'gtceu:steam_machine_casing')
     .circuit(6)
     .itemOutputs('2x gtceu:industrial_steam_casing')
     .duration(50)
     .EUt(GTValues.VH[GTValues.LV]);
+
+  // [AE2] チャージャーレシピ
+  Electrolyzer('ae2_certus_quartz_charging')
+    .itemInputs(Ingredient.of('#forge:gems/certus_quartz').subtract('ae2:charged_certus_quartz_crystal'))
+    .itemOutputs('ae2:charged_certus_quartz_crystal')
+    .duration(600)
+    .EUt(GTValues.VA[GTValues.LV]);
+  // [AE2 Omni Cells] チャージ済みエンダースチールインゴットのアナザーレシピ
+  Electrolyzer('ae2omnicells_charged_ender_ingot')
+    .itemInputs('ae2omnicells:ender_ingot')
+    .itemOutputs('ae2omnicells:charged_ender_ingot')
+    .duration(600)
+    .EUt(GTValues.VA[GTValues.LV]);
 });
