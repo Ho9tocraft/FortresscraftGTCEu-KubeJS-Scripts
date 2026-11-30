@@ -33,4 +33,12 @@ ServerEvents.recipes(event => {
     .itemOutputs('ae2omnicells:charged_ender_ingot')
     .duration(600)
     .EUt(GTValues.VA[GTValues.LV]);
+  // [Mystical Agriculture] レシピ
+  event.shaped('6x gtceu:brass_ingot', [
+    'AAA',
+    'A A',
+    'AAA'
+  ], {
+    A: 'mysticalagriculture:brass_essence'
+  });
 });
