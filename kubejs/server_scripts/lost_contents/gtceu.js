@@ -21,6 +21,9 @@ ServerEvents.recipes(event => {
     .duration(50)
     .EUt(GTValues.VH[GTValues.LV]);
 
+  // [Minecraft] ガラスレシピ改変 (この設定はGreg側config変更時でも適用)
+  event.remove({ mod: 'minecraft', output: 'minecraft:glass', type: 'minecraft:smelting' });
+  event.blasting('minecraft:glass', '2x #minecraft:sand');
   // [AE2] チャージャーレシピ
   Electrolyzer('ae2_certus_quartz_charging')
     .itemInputs(Ingredient.of('#forge:gems/certus_quartz').subtract('ae2:charged_certus_quartz_crystal'))

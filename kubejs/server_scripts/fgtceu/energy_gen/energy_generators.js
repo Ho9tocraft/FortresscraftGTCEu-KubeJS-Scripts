@@ -12,8 +12,9 @@ ServerEvents.recipes((event) => {
     large_heat_exchanger: LargeHeatExchanger,
     plasma_generator: PlasmaTurbineGenerator,
     steam_turbine: SteamTurbineGenerator,
+    assembler: Assembler,
   } = recipes.gtceu;
-  const { V, LV, HV, EV, UV } = GTValues;
+  const { V, VA, LV, HV, EV, LuV, ZPM, UV } = GTValues;
   const coolant = {
     ReactorCoolant: 'coolant',
     HDReactorCoolant: 'high_density_coolant',
@@ -63,6 +64,49 @@ ServerEvents.recipes((event) => {
     },
   };
 
+  // タービン本体レシピ
+  /* 高圧蒸気タービンのレシピ */
+  event.shaped('gtceu:hp_steam_large_turbine', [
+    'CGC',
+    'GHG',
+    'PGP'
+  ], {
+    C: '#gtceu:circuits/ev',
+    G: '#forge:gears/titanium',
+    H: 'gtceu:ev_machine_hull',
+    P: 'gtceu:niobium_titanium_large_fluid_pipe'
+  });
+  /* 拡張型各種 */
+  Assembler('gtceu:extended_steam_large_turbine')
+    .itemInputs('16x gtceu:steam_large_turbine', '4x gtceu:luv_machine_hull',
+      '16x #gtceu:circuits/luv', '4x gtceu:luv_energy_output_hatch_16a')
+    .inputFluids('gtceu:soldering_alloy 9216')
+    .itemOutputs('gtceu:extended_steam_large_turbine')
+    .duration(3600)
+    .EUt(VA[LuV]);
+  Assembler('gtceu:extended_hp_steam_large_turbine')
+    .itemInputs('16x gtceu:hp_steam_large_turbine', '4x gtceu:zpm_machine_hull',
+      '16x #gtceu:circuits/zpm', '4x gtceu:zpm_energy_output_hatch_16a')
+    .inputFluids('gtceu:soldering_alloy 9216')
+    .itemOutputs('gtceu:extended_hp_steam_large_turbine')
+    .duration(3600)
+    .EUt(VA[ZPM]);
+  Assembler('gtceu:extended_gas_large_turbine')
+    .itemInputs('16x gtceu:gas_large_turbine', '4x gtceu:zpm_machine_hull',
+      '16x #gtceu:circuits/zpm', '4x gtceu:zpm_energy_output_hatch_16a')
+    .inputFluids('gtceu:soldering_alloy 9216')
+    .itemOutputs('gtceu:extended_gas_large_turbine')
+    .duration(3600)
+    .EUt(VA[ZPM]);
+  Assembler('gtceu:extended_plasma_large_turbine')
+    .itemInputs('16x gtceu:plasma_large_turbine', '4x gtceu:uv_machine_hull',
+      '16x #gtceu:circuits/uv', '4x gtceu:uv_energy_output_hatch_16a')
+    .inputFluids('gtceu:soldering_alloy 9216')
+    .itemOutputs('gtceu:extended_plasma_large_turbine')
+    .duration(3600)
+    .EUt(VA[UV]);
+
+  // 燃料レシピ
   /* ---- Fuels -> EU ---- */
   // Steam Turbine
   Object.keys(FuelConds.steam).forEach((fuel) => {
