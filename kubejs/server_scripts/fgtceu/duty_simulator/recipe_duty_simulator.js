@@ -1,4 +1,3 @@
-//ignored: true
 ServerEvents.recipes(event => {
   const {
     assembly_line: AssemblyLine,
@@ -112,7 +111,7 @@ ServerEvents.recipes(event => {
     MSCCalc(`simulation_run_${model}`)
       .notConsumable(Item.of('hostilenetworks:data_model', `{data_model:{id:"hostilenetworks:${model}"}}`).weakNBT())
       .itemInputs('hostilenetworks:prediction_matrix')
-      .itemOutputs(`hostilenetworks:${predict}`)
+      .itemOutputs(`hostilenetworks:${predict}_prediction`)
       .chancedOutput(Item.of('hostilenetworks:prediction', `{data_model:{id:"hostilenetworks:${model}"}}`), 3000, 500)
       .duration(dTick)
       .EUt(EUt);
@@ -176,7 +175,11 @@ ServerEvents.recipes(event => {
     { eName: 'endsinger', eCount: 1, maeTier: 5, crs: ['earth', 'wind', 'fire', 'water'], byp: ['6x kubejs:shinryu_scale'], EUt: VHA[UV], dTick: 2000 },
   ];
   eikons.forEach((eikon) => {
-    runExDuty(eikon.eName, eikon.eCount, eikon.maeTier, eikon.crs, eikon.byp, eikon.EUt, eikon.duration);
+    const fixedCrystals = [];
+    eikon.crs.forEach((crystal) => {
+      fixedCrystals.push(`gtceu:${crystal}_gem_gem`);
+    });
+    runExDuty(eikon.eName, eikon.eCount, eikon.maeTier, fixedCrystals, eikon.byp, eikon.EUt, eikon.dTick);
   });
   const superCmp = [
     { model: 'artifacts/mimic', predict: 'overworld', EUt: VHA[UV], dTick: 256 },
@@ -345,4 +348,7 @@ ServerEvents.recipes(event => {
     { predict: 'zombie', circuit: 3, output: '16x minecraft:potato', dTick: 60 },
     { predict: 'zombified_piglin', circuit: 1, output: '8x minecraft:gold_ingot', dTick: 60 },
   ];
+  superFab.forEach((entry) => {
+    runMSCFab(entry.predict, entry.circuit, entry.output, entry.dTick);
+  });
 });

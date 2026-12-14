@@ -68,8 +68,10 @@ global.FGTCEuAddedRecipeType = {
   HighPowerPyrolyseOven: 'hp_pyrolyse_oven',
   HighPressureSteamTurbine: 'hp_steam_turbine',
   LargeHeatExchanger: 'large_heat_exchanger',
+  MatterFabricator: 'matter_fabricator',
   NeuralnetMSCCalc: 'neuralnet_mob_simulation_computer_calc',
   NeuralnetMSCFab: 'neuralnet_mob_simulation_computer_fab',
+  ReplicationChamber: 'replication_chamber',
   VoidOreMiner: 'void_ore_miner',
 };
 

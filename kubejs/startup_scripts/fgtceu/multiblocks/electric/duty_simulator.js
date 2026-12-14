@@ -1,4 +1,3 @@
-//ignored: true
 //requires: gtceu
 //requires: hostilenetworks
 /**
@@ -44,7 +43,7 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
    */
   event.create('duty_simulation_supercomputer', 'multiblock')
     .rotationState(RotationState.ALL)
-    .recipeType(DutySimulator, MSCCalc, MSCFab)
+    .recipeTypes(DutySimulator, MSCCalc, MSCFab)
     .recipeModifiers([
       GTRecipeModifiers.PARALLEL_HATCH,
       GTRecipeModifiers.BATCH_MODE,
@@ -77,7 +76,7 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
       GTCEu.id(Casings.SturdyHSSE),
       GTCEu.id(Controllers.ResearchStation)
     )['tooltips(net.minecraft.network.chat.Component[])']([
-      Component.translatable(outTranslatableString('gtceu', 'machine.available_recipe_map_1'),
+      Component.translatable(outTranslatableString('gtceu', 'machine.available_recipe_map_3'),
         Component.translatable(`gtceu.${DutySimulator}`), Component.translatable(`gtceu.${MSCCalc}`),
         Component.translatable(`gtceu.${MSCFab}`)),
       Component.translatable(outTranslatableString('gtceu', 'multiblock.duty_simulator', 0)),
